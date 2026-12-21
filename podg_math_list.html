@@ -3,21 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Математика — Тест</title>
+    <title>Математика</title>
+    <link rel="icon" type="image/png" href="imges/favicon.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="top-bar">
         <div class="nav-buttons">
+            <a href="math.html" class="nav-btn">Назад</a>
             <a href="index.html" class="nav-btn">Игры</a>
-            <a href="index.html" class="nav-btn">Главная</a>
+            <a href="podgotovka.html" class="nav-btn">Главная</a>
         </div>
     </div>
 
+    <script src="script_2.js"></script>
     <button onclick="on_lamp_2()">вкл ☼</button>
     <button onclick="off_lamp_2()">выкл ○</button>
 
-    <div class="block_1">
+    <div id="block_1" class="block_1">
+        <h1>Задания:</h1>
+
         <div class="task-tabs">
             <button class="tab-btn active" type="button" data-task="zad_1">Задание 1</button>
             <button class="tab-btn" type="button" data-task="zad_2">Задание 2</button>
@@ -31,18 +36,15 @@
         </div>
 
         <p class="task-title" id="task-title">Задание 1:</p>
-
         <div id="task-text" class="task-text"></div>
         <img id="pic" src="" alt="Задание по математике" />
 
         <div class="controls">
             <input id="answer-input" type="text" placeholder="Введите ответ" />
-            <button id="check-btn" type="button" class="tab-btn">Проверить</button>
+            <button id="check-btn" type="button">Проверить</button>
         </div>
 
         <p id="feedback"></p>
     </div>
-
-    <script src="script_2.js"></script>
 </body>
 </html>
