@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Главная</title>
+    <title>Математика — задания</title>
     <link rel="icon" type="image/png" href="imges/favicon.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="top-bar">
         <div class="nav-buttons">
-            <a href="podgotovka.html" class="nav-btn">Главная</a>
+            <a href="math.html" class="nav-btn">Назад</a>
+            <a href="index.html" class="nav-btn">Главная</a>
         </div>
     </div>
 
@@ -19,13 +20,29 @@
     <button onclick="off_lamp_2()">выкл ○</button>
 
     <div id="block_1" class="block_1">
-        <h1>Подготовка к сессии</h1>
-        <div class="nav-btn">
-            <a href="math.html">Математика</a>
+        <h1>Задания:</h1>
+
+        <div class="task-tabs">
+            <button class="tab-btn active" type="button" data-task="zad_1">Задание 1</button>
+            <button class="tab-btn" type="button" data-task="zad_2">Задание 2</button>
+            <button class="tab-btn" type="button" data-task="zad_3">Задание 3</button>
+            <button class="tab-btn" type="button" data-task="zad_4">Задание 4</button>
+            <button class="tab-btn" type="button" data-task="zad_5">Задание 5</button>
+            <button class="tab-btn" type="button" data-task="zad_6">Задание 6</button>
+            <button class="tab-btn" type="button" data-task="zad_7">Задание 7</button>
+            <button class="tab-btn" type="button" data-task="zad_8">Задание 8</button>
+            <button class="tab-btn" type="button" data-task="zad_9">Задание 9</button>
         </div>
-        <div class="nav-btn">
-            <a href="phisic.html">Физика</a>
+
+        <p class="task-title" id="task-title">Задание 1:</p>
+        <div id="task-text" class="task-text"></div>
+
+        <div class="controls">
+            <input id="answer-input" type="text" placeholder="Введите ответ" />
+            <button id="check-btn" type="button">Проверить</button>
         </div>
+
+        <p id="feedback"></p>
     </div>
 </body>
 </html>
