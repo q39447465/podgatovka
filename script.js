@@ -161,13 +161,17 @@ const titles = {
 ////// Отрисовка всех //////
 ////////////////////////////
 
+let renderedTasks = [];
+
 function renderAllTasks() {
   const container = document.getElementById('tasks-list');
   if (!container) return;
   container.innerHTML = '';
+  renderedTasks = [];
 
   Object.keys(generators).forEach((key) => {
     const task = generators[key]();
+    renderedTasks.push(task);
 
     const card = document.createElement('div');
     card.className = 'task-card';
@@ -190,36 +194,10 @@ function renderAllTasks() {
     input.placeholder = 'Введите ответ';
     input.className = 'answer-input';
 
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = 'Проверить';
-    btn.className = 'check-btn';
-
     const feedback = document.createElement('p');
     feedback.className = 'feedback';
 
-    btn.addEventListener('click', () => {
-      const userAnswer = input.value.trim().toLowerCase();
-      if (!userAnswer) {
-        feedback.textContent = 'Сначала введите ответ!';
-        feedback.style.color = 'orange';
-        return;
-      }
-      if (task.answers.map(a => a.toLowerCase()).includes(userAnswer)) {
-        feedback.textContent = '✅ Верно!';
-        feedback.style.color = 'green';
-      } else {
-        feedback.textContent = '❌ Неверно, попробуй ещё раз.';
-        feedback.style.color = 'red';
-      }
-    });
-
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') btn.click();
-    });
-
     controls.appendChild(input);
-    controls.appendChild(btn);
     card.appendChild(controls);
     card.appendChild(feedback);
 
@@ -227,4 +205,35 @@ function renderAllTasks() {
   });
 }
 
-document.addEventListener('DOMContentLoaded', renderAllTasks);
+function checkAllAnswers() {
+  const cards = document.querySelectorAll('.task-card');
+  cards.forEach((card, i) => {
+    const task = renderedTasks[i];
+    const input = card.querySelector('.answer-input');
+    const feedback = card.querySelector('.feedback');
+    const userAnswer = input.value.trim().toLowerCase();
+
+    if (!userAnswer) {
+      feedback.textContent = 'Сначала введите ответ!';
+      feedback.style.color = 'orange';
+      return;
+    }
+
+    if (task && task.answers.map(a => a.toLowerCase()).includes(userAnswer)) {
+      feedback.textContent = '✅ Верно!';
+      feedback.style.color = 'green';
+    } else {
+      feedback.textContent = '❌ Неверно, попробуй ещё раз.';
+      feedback.style.color = 'red';
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderAllTasks();
+
+  const checkAllBtn = document.getElementById('check-all-btn');
+  if (checkAllBtn) {
+    checkAllBtn.addEventListener('click', checkAllAnswers);
+  }
+});
