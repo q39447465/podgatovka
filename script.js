@@ -12,7 +12,6 @@ function off_lamp_2(){
 ////// Генераторы задач ////
 ////////////////////////////
 
-// Задание 1: Две покупки (проценты)
 function genZad1() {
   const total = 8000 + Math.floor(Math.random() * 5) * 1000;
   const disc1 = 10 + Math.floor(Math.random() * 3) * 5;
@@ -26,7 +25,6 @@ function genZad1() {
   };
 }
 
-// Задание 2: Смешивание растворов
 function genZad2() {
   const p1 = 10 + Math.floor(Math.random() * 2) * 5;
   const p2 = 25 + Math.floor(Math.random() * 2) * 5;
@@ -39,7 +37,6 @@ function genZad2() {
   };
 }
 
-// Задание 3: Чтение книги
 function genZad3() {
   const p1 = 20 + Math.floor(Math.random() * 3) * 5;
   const p2 = 30 + Math.floor(Math.random() * 3) * 5;
@@ -53,7 +50,6 @@ function genZad3() {
   };
 }
 
-// Задание 4: Поезд и мост
 function genZad4() {
   const L = 100 + Math.floor(Math.random() * 5) * 20;
   const v = 15 + Math.floor(Math.random() * 5) * 2;
@@ -66,7 +62,6 @@ function genZad4() {
   };
 }
 
-// Задание 5: Вдогонку
 function genZad5() {
   const diff = 3 + Math.floor(Math.random() * 4);
   const wait = 0.5;
@@ -78,7 +73,6 @@ function genZad5() {
   };
 }
 
-// Задание 6: По реке
 function genZad6() {
   const flow = 2 + Math.floor(Math.random() * 3);
   const t1 = 2 + Math.floor(Math.random() * 2);
@@ -90,13 +84,10 @@ function genZad6() {
   };
 }
 
-// Задание 7 (с листа, №4): Точки пересечения с осями
 function genZad7() {
-  const a = 2 + Math.floor(Math.random() * 4); // 2..5
-  const b = 3 + Math.floor(Math.random() * 5); // 3..7
-  const c = 1 + Math.floor(Math.random() * 4); // 1..4
-  // y = ax + b -> Oy (0; b), Ox (-b/a; 0)
-  // y = -cx + d -> Oy (0; d), Ox (d/c; 0)
+  const a = 2 + Math.floor(Math.random() * 4);
+  const b = 3 + Math.floor(Math.random() * 5);
+  const c = 1 + Math.floor(Math.random() * 4);
   const d = 2 + Math.floor(Math.random() * 5);
   return {
     text: `Найди точку пересечения графика функции с осями координат:
@@ -111,12 +102,11 @@ function genZad7() {
   };
 }
 
-// Задание 8 (с листа, №5): Найти k и b по двум точкам
 function genZad8() {
   const x1 = 0;
-  const y1 = -5 + Math.floor(Math.random() * 11); // -5..5
-  const x2 = 1 + Math.floor(Math.random() * 5);   // 1..5
-  const k = -3 + Math.floor(Math.random() * 7);   // -3..3
+  const y1 = -5 + Math.floor(Math.random() * 11);
+  const x2 = 1 + Math.floor(Math.random() * 5);
+  const k = -3 + Math.floor(Math.random() * 7);
   const y2 = k * x2 + y1;
   return {
     text: `Найди k и b, если график функции проходит через точки (${x1}; ${y1}) и (${x2}; ${y2}). В ответе запиши k и b через пробел.`,
@@ -124,14 +114,11 @@ function genZad8() {
   };
 }
 
-// Задание 9 (с листа, №7): Параллельность и пересечение
 function genZad9() {
-  const k1 = 1 + Math.floor(Math.random() * 4); // 1..4
+  const k1 = 1 + Math.floor(Math.random() * 4);
   const b1 = -5 + Math.floor(Math.random() * 11);
-  const k2 = k1; // для параллельности/пересечения
+  const k2 = k1;
   const b2 = b1 + 1 + Math.floor(Math.random() * 4);
-  const parallel = false; // k1 = k2, но b1 != b2 => не параллельны? Нет, параллельны!
-  // Уточнение: прямые y=k1x+b1 и y=k2x+b2 параллельны, если k1=k2 и b1!=b2
   return {
     text: `Даны функции y₁ = ${k1}x ${b1 >= 0 ? '+ ' + b1 : '- ' + Math.abs(b1)} и y₂ = ${k2}x ${b2 >= 0 ? '+ ' + b2 : '- ' + Math.abs(b2)}.
 а) Параллельны ли их графики? (да/нет)
@@ -170,67 +157,74 @@ const titles = {
   zad_9: 'Задание 9: Параллельность и пересечение'
 };
 
-let currentCategory = 'zad_1';
-let currentTask = null;
+////////////////////////////
+////// Отрисовка всех //////
+////////////////////////////
 
-function showRandomTask(categoryKey = currentCategory) {
-  currentCategory = categoryKey;
-  const titleEl = document.getElementById('task-title');
-  const picEl = document.getElementById('pic');
-  const textEl = document.getElementById('task-text');
-  const inputEl = document.getElementById('answer-input');
-  const feedbackEl = document.getElementById('feedback');
+function renderAllTasks() {
+  const container = document.getElementById('tasks-list');
+  if (!container) return;
+  container.innerHTML = '';
 
-  if (titleEl) titleEl.textContent = titles[categoryKey] || 'Задание';
-  if (picEl) { picEl.src = ''; picEl.style.display = 'none'; }
+  Object.keys(generators).forEach((key) => {
+    const task = generators[key]();
 
-  const gen = generators[categoryKey];
-  if (!gen) return;
+    const card = document.createElement('div');
+    card.className = 'task-card';
+    card.dataset.task = key;
 
-  currentTask = gen();
-  if (textEl) {
-    textEl.textContent = currentTask.text;
-    textEl.style.display = 'block';
-  }
-  if (inputEl) inputEl.value = '';
-  if (feedbackEl) feedbackEl.textContent = '';
-}
+    const title = document.createElement('h3');
+    title.textContent = titles[key] || key;
+    card.appendChild(title);
 
-function checkAnswer() {
-  const inputEl = document.getElementById('answer-input');
-  const feedbackEl = document.getElementById('feedback');
-  const userAnswer = inputEl.value.trim().toLowerCase();
+    const text = document.createElement('p');
+    text.className = 'task-text';
+    text.textContent = task.text;
+    card.appendChild(text);
 
-  if (!userAnswer) {
-    feedbackEl.textContent = 'Сначала введите ответ!';
-    feedbackEl.style.color = 'orange';
-    return;
-  }
+    const controls = document.createElement('div');
+    controls.className = 'controls';
 
-  if (currentTask && currentTask.answers.map(a => a.toLowerCase()).includes(userAnswer)) {
-    feedbackEl.textContent = '✅ Верно!';
-    feedbackEl.style.color = 'green';
-  } else {
-    feedbackEl.textContent = '❌ Неверно, попробуй ещё раз.';
-    feedbackEl.style.color = 'red';
-  }
-}
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = 'Введите ответ';
+    input.className = 'answer-input';
 
-document.querySelectorAll('.tab-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    showRandomTask(btn.dataset.task);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'Проверить';
+    btn.className = 'check-btn';
+
+    const feedback = document.createElement('p');
+    feedback.className = 'feedback';
+
+    btn.addEventListener('click', () => {
+      const userAnswer = input.value.trim().toLowerCase();
+      if (!userAnswer) {
+        feedback.textContent = 'Сначала введите ответ!';
+        feedback.style.color = 'orange';
+        return;
+      }
+      if (task.answers.map(a => a.toLowerCase()).includes(userAnswer)) {
+        feedback.textContent = '✅ Верно!';
+        feedback.style.color = 'green';
+      } else {
+        feedback.textContent = '❌ Неверно, попробуй ещё раз.';
+        feedback.style.color = 'red';
+      }
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+
+    controls.appendChild(input);
+    controls.appendChild(btn);
+    card.appendChild(controls);
+    card.appendChild(feedback);
+
+    container.appendChild(card);
   });
-});
-
-const checkBtn = document.getElementById('check-btn');
-const answerInput = document.getElementById('answer-input');
-
-if (checkBtn && answerInput) {
-  checkBtn.addEventListener('click', checkAnswer);
-  answerInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') checkAnswer();
-  });
-  showRandomTask('zad_1');
 }
+
+document.addEventListener('DOMContentLoaded', renderAllTasks);
