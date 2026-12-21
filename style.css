@@ -1,391 +1,45 @@
-body{
-    background: #4e4e4e;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    padding: 20px;
-    padding-top: 80px;
-}
-.block_1{
-    background-color: rgb(242, 242, 242);
-    border-radius: 15px;
-    box-shadow: 0 5px 20px  rgba(0,0,0,0.1);
-    max-width: 1000px;
-    width: 900px;
-    padding: 40px;
-    height: auto;
-}
-
-/* Стили для верхней панели */
-        .top-bar {
-            background-color: #ffffff;
-            color: rgb(0, 0, 0);
-            padding: 12px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-        }
-
-        /* Контейнер для кнопок (меню) */
-        .nav-buttons {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        /* Стиль кнопок-ссылок */
-        .nav-btn {
-            display: inline-block;
-            padding: 10px 20px;
-            background-color: #b1b1b1;
-            color: white;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            border-radius: 6px;
-            transition: all 0.2s ease-in-out;
-            font-family: inherit;
-            letter-spacing: 0.5px;
-        }
-
-
-.top-bar {
-    background: rgba(26, 26, 26, 0.75);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-}
-
-.nav-btn {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.nav-btn:hover {
-    background: rgba(0, 151, 157, 0.8);
-    border-color: rgba(255, 216, 0, 0.6);
-    box-shadow: 0 0 15px rgba(0, 151, 157, 0.5);
-}
-
-.task-title {
-  font-size: 20px;
-  font-weight: 700;
-  margin-bottom: 16px;
-  color: #1a1a1a;
-}
-
-/* Картинка задания */
-#pic {
-  display: block;
-  width: 100%;
-  max-height: 400px;
-  object-fit: contain;
-  background: #ffffff;
-  border-radius: 10px;
-  border: 1px solid #d4d4d4;
-  padding: 8px;
-}
-
-/* Строка ввода и кнопка проверки */
-.controls {
-  display: flex;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-#answer-input {
-  flex: 1;
-  padding: 12px 16px;
-  font-size: 16px;
-  background: #ffffff;
-  border: 2px solid #cccccc;
-  border-radius: 8px;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-#answer-input:focus {
-  border-color: rgb(0, 151, 157);
-  box-shadow: 0 0 0 3px rgba(0, 151, 157, 0.2);
-}
-
-#check-btn {
-  padding: 12px 24px;
-  font-size: 16px;
-  font-weight: 600;
-  color: #ffffff;
-  background-color: rgb(0, 151, 157);
-  border: 1px solid transparent;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-}
-
-#check-btn:hover {
-  background-color: rgb(0, 128, 133);
-  border-color: rgba(255, 216, 0, 0.7);
-  box-shadow: 0 0 12px rgba(0, 151, 157, 0.45);
-}
-
-#check-btn:active {
-  transform: scale(0.98);
-}
-
-/* Текст результата */
-#feedback {
-  margin-top: 14px;
-  font-size: 16px;
-  font-weight: 600;
-  min-height: 24px;
-}
-.task-tabs {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.tab-btn {
-  padding: 8px 16px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #333;
-  background-color: #e0e0e0;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-}
-
-.tab-btn:hover {
-  background-color: #d4d4d4;
-}
-
-.tab-btn.active {
-  background-color: rgb(79, 79, 79);
-  color: #ffffff;
-  border-color: rgb(79, 79, 79);
-}
-.task-text {
-  font-size: 18px;
-  line-height: 1.5;
-  color: #1a1a1a;
-  background: #ffffff;
-  border: 1px solid #d4d4d4;
-  border-radius: 10px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
-#block_1 h1 {
-    font-size: 28px;
-    color: #1a1a1a;
-    margin-top: 0;
-    margin-bottom: 24px;
-}
-
-.cards-container {
-    display: flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.game-card {
-    display: block;
-    width: 240px;
-    text-decoration: none;
-    margin: 0;
-}
-
-.image-placeholder {
-    width: 100%;
-    border: 3px solid rgba(0, 168, 255, 0.5);
-    border-radius: 15px;
-    height: 180px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #7fd4ff;
-    font-size: 16px;
-    margin-bottom: 12px;
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    overflow: hidden;
-    background: rgba(0, 168, 255, 0.05);
-}
-
-.game-card:hover .image-placeholder {
-    transform: translateY(-4px);
-    border-color: #00a8ff;
-    box-shadow: 0 8px 20px rgba(0, 168, 255, 0.3);
-}
-
-.game-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.2s;
-}
-
-.game-title {
-    color: #1a1a1a;
-    font-size: 18px;
-    text-align: center;
-    font-weight: 600;
-}
-.tasks-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.task-card {
-  background: #ffffff;
-  border: 1px solid #d4d4d4;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-
-.task-card h3 {
-  margin-top: 0;
-  margin-bottom: 12px;
-  font-size: 18px;
-  color: #1a1a1a;
-}
-
-.task-text {
-  font-size: 16px;
-  line-height: 1.5;
-  color: #1a1a1a;
-  white-space: pre-line;
-  margin-bottom: 14px;
-}
-
-.task-card .controls {
-  display: flex;
-  gap: 10px;
-}
-
-.task-card .answer-input {
-  flex: 1;
-  padding: 10px 14px;
-  font-size: 15px;
-  border: 2px solid #ccc;
-  border-radius: 8px;
-  outline: none;
-}
-
-.task-card .answer-input:focus {
-  border-color: rgb(0, 151, 157);
-  box-shadow: 0 0 0 3px rgba(0, 151, 157, 0.2);
-}
-
-.task-card .check-btn {
-  padding: 10px 20px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #fff;
-  background-color: rgb(79, 79, 79);
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.task-card .check-btn:hover {
-  background-color: rgb(59, 59, 59);
-}
-
-.task-card .feedback {
-  margin-top: 10px;
-  font-weight: 600;
-  min-height: 20px;
-}
-.tasks-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.task-card {
-  background: #ffffff;
-  border: 1px solid #d4d4d4;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-
-.task-card h3 {
-  margin-top: 0;
-  margin-bottom: 12px;
-  font-size: 18px;
-  color: #1a1a1a;
-}
-
-.task-text {
-  font-size: 16px;
-  line-height: 1.5;
-  color: #1a1a1a;
-  white-space: pre-line;
-  margin-bottom: 14px;
-}
-
-.task-card .controls {
-  display: flex;
-  gap: 10px;
-}
-
-.task-card .answer-input {
-  flex: 1;
-  padding: 10px 14px;
-  font-size: 15px;
-  border: 2px solid #ccc;
-  border-radius: 8px;
-  outline: none;
-}
-
-.task-card .answer-input:focus {
-  border-color: rgb(0, 151, 157);
-  box-shadow: 0 0 0 3px rgba(0, 151, 157, 0.2);
-}
-
-.task-card .feedback {
-  margin-top: 10px;
-  font-weight: 600;
-  min-height: 20px;
-}
-
-.global-check {
-  margin-top: 24px;
-  display: flex;
-  justify-content: center;
-}
-
+/* Кнопка «Проверить все» — цвет как у активной вкладки */
 #check-all-btn {
   padding: 14px 32px;
   font-size: 17px;
   font-weight: 700;
   color: #ffffff;
-  background-color: rgb(0, 151, 157);
-  border: none;
+  background-color: rgb(79, 79, 79);
+  border: 1px solid rgb(79, 79, 79);
   border-radius: 10px;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
 }
 
 #check-all-btn:hover {
-  background-color: rgb(0, 128, 133);
-  box-shadow: 0 0 12px rgba(0, 151, 157, 0.45);
+  background-color: rgb(59, 59, 59);
+  border-color: rgb(59, 59, 59);
+  box-shadow: 0 0 12px rgba(79, 79, 79, 0.5);
 }
 
 #check-all-btn:active {
+  transform: scale(0.98);
+}
+
+/* Кнопки проверки внутри карточек — в тот же цвет */
+.task-card .check-btn {
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: rgb(79, 79, 79);
+  border: 1px solid rgb(79, 79, 79);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.task-card .check-btn:hover {
+  background-color: rgb(59, 59, 59);
+  border-color: rgb(59, 59, 59);
+  box-shadow: 0 0 12px rgba(79, 79, 79, 0.5);
+}
+
+.task-card .check-btn:active {
   transform: scale(0.98);
 }
