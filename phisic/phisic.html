@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Физика — теория</title>
+    <link rel="icon" type="image/jpeg" href="cat_phisic.jpg">
+    <link rel="stylesheet" href="style_phisic.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="nav-buttons">
+            <a href="../podgotovka.html" class="nav-btn">Главная</a>
+            <a href="podg_phisic_list.html" class="nav-btn">Лист для подготовки</a>
+            <a href="podg_phisic.html" class="nav-btn">Тест (Самопроверка)</a>
+        </div>
+    </div>
+
+    <button onclick="on_lamp_2()">вкл ☼</button>
+    <button onclick="off_lamp_2()">выкл ○</button>
+
+    <div id="block_1" class="block_1">
+        <h1>Физика: теория и разбор задач</h1>
+
+        <div class="task-card">
+            <h3>Список тем</h3>
+            <p class="task-text">
+                1. Сила<br>
+                2. Сила тяжести<br>
+                3. Сила упругости<br>
+                4. Вес тела и сила трения<br>
+                5. Плотность и объём<br>
+                6. Равнодействующая сила<br>
+                7. Инерция и инертность<br>
+                8. Импульс тела (закон сохранения)
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>1. Сила</h3>
+            <p class="task-text">
+                <strong>Сила</strong> — векторная величина, мера взаимодействия тел, измеряется в ньютонах (Н). F = m · a.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>2. Сила тяжести</h3>
+            <p class="task-text">
+                Сила, с которой Земля притягивает тело, направлена вертикально вниз. <strong>F = m · g</strong>, g ≈ 10 Н/кг.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>3. Сила упругости</h3>
+            <p class="task-text">
+                Возникает при деформации, направлена против деформации. <strong>Закон Гука: F = k · Δl</strong>.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>4. Вес тела и сила трения</h3>
+            <p class="task-text">
+                Вес в покое: P = m · g.<br>
+                Сила трения: <strong>F_тр = μ · N</strong>.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>5. Плотность и объём</h3>
+            <p class="task-text">
+                ρ = m / V, V = m / ρ.<br>
+                1 л = 0,001 м³; 1 см³ = 0,000001 м³.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>6. Равнодействующая сила</h3>
+            <p class="task-text">
+                В одну сторону: F = F₁ + F₂.<br>
+                В противоположные: F = F₁ − F₂.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>7. Инерция и инертность</h3>
+            <p class="task-text">
+                Инерция — сохранение скорости при отсутствии действия других тел.<br>
+                Инертность — свойство по-разному менять скорость при взаимодействии.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>8. Импульс тела</h3>
+            <p class="task-text">
+                p = m · v. Закон сохранения: m₁v₁ = m₂v₂ (до и после взаимодействия).
+            </p>
+        </div>
+
+        <h2>Разбор задач</h2>
+
+        <div class="task-card">
+            <h3>Задача 1: Золотая статуэтка</h3>
+            <p class="task-text">
+                m = F / g.<br>
+                V_золота = m / ρ.<br>
+                Полость: V_пол = V − V_золота.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>Задача 2: Пружина и сила</h3>
+            <p class="task-text">
+                Закон Гука: F = k · Δl.<br>
+                Δl перевести из см в м.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>Задача 3: Вес на Земле и Луне</h3>
+            <p class="task-text">
+                m = ρ · V.<br>
+                P_З = m · g, P_Л = m · g_Л (g_Л ≈ 1,6 м/с²).
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>Задача 4: Ящик и равнодействующая</h3>
+            <p class="task-text">
+                P = m · g.<br>
+                F_тр = 0,3 · P.<br>
+                F = F₁ + F₂ − F_тр.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>Задача 5: Коэффициент трения</h3>
+            <p class="task-text">
+                μ = F_тр / P.<br>
+                Берём точку с графика и делим силу трения на вес.
+            </p>
+        </div>
+    </div>
+
+    <script src="script_3.js"></script>
+</body>
+</html>

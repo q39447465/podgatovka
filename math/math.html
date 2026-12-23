@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика — теория</title>
+    <link rel="icon" type="image/jpeg" href="cat_math.jpg">
+    <link rel="stylesheet" href="style_math.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="nav-buttons">
+            <a href="../podgotovka.html" class="nav-btn">Главная</a>
+            <a href="podg_math_list.html" class="nav-btn">Лист для подготовки</a>
+            <a href="podg_math.html" class="nav-btn">Тест (Самопроверка)</a>
+        </div>
+    </div>
+
+    <button onclick="on_lamp_2()">вкл ☼</button>
+    <button onclick="off_lamp_2()">выкл ○</button>
+
+    <div id="block_1" class="block_1">
+        <h1>Математика: теория и разбор задач</h1>
+
+        <div class="task-card">
+            <h3>Список тем:</h3>
+            <p class="task-text">
+                1. Линейная функция y = kx + b<br>
+                2. Коэффициенты k и b<br>
+                3. Точки пересечения с осями<br>
+                4. Нахождение k и b по двум точкам<br>
+                5. Параллельность и пересечение прямых<br>
+                6. Проценты<br>
+                7. Движение (путь, скорость, время)<br>
+                8. Одночлены и многочлены
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>1. Линейная функция</h3>
+            <p class="task-text">
+                <strong>Линейная функция</strong> — функция вида <strong>y = kx + b</strong>, где k и b — числа, x — независимая переменная. График — прямая линия.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>2. Коэффициенты k и b</h3>
+            <p class="task-text">
+                <strong>k</strong> — угловой коэффициент (наклон): k > 0 — возрастает, k < 0 — убывает, k = 0 — горизонтальная прямая.<br>
+                <strong>b</strong> — свободный член, точка пересечения с Oy: (0; b).
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>3. Точки пересечения с осями</h3>
+            <p class="task-text">
+                С Oy: x = 0 → (0; b).<br>
+                С Ox: y = 0 → kx + b = 0 → x = −b/k → (−b/k; 0).
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>4. Нахождение k и b по двум точкам</h3>
+            <p class="task-text">
+                По точкам (x₁; y₁) и (x₂; y₂):<br>
+                k = (y₂ − y₁) / (x₂ − x₁), затем b = y₁ − k·x₁.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>5. Параллельность и пересечение</h3>
+            <p class="task-text">
+                Параллельны: k₁ = k₂ и b₁ ≠ b₂.<br>
+                Пересекаются: k₁ ≠ k₂.<br>
+                Совпадают: k₁ = k₂ и b₁ = b₂.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>6. Проценты</h3>
+            <p class="task-text">
+                p% от A = A · p / 100.<br>
+                Скидка 20% → новая цена 80% от старой (×0,8).
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>7. Движение</h3>
+            <p class="task-text">
+                S = v · t.<br>
+                По течению: v + v_т, против: v − v_т.<br>
+                Вдогонку: разность скоростей сокращает расстояние.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>8. Одночлены и многочлены</h3>
+            <p class="task-text">
+                При умножении степеней с одинаковыми основаниями показатели складываются: a^m · a^n = a^(m+n).<br>
+                Раскрытие скобок: (a + b)(c + d) = ac + ad + bc + bd.
+            </p>
+        </div>
+
+        <h2>Разбор задач</h2>
+
+        <div class="task-card">
+            <h3>Задача 1: Две покупки (проценты)</h3>
+            <p class="task-text">
+                Пусть x — цена куртки, тогда (total − x) — кроссовок.<br>
+                Уравнение: 0,8x + 0,9(total − x) = newTotal.<br>
+                Решаем → находим x.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>Задача 2: Смешивание растворов</h3>
+            <p class="task-text">
+                Пусть x — масса первого раствора, (mass − x) — второго.<br>
+                Соль: p1/100 · x + p2/100 · (mass − x) = pMix/100 · mass.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>Задача 3: Чтение книги</h3>
+            <p class="task-text">
+                Пусть x — всего страниц.<br>
+                1-й день: p1% от x; 2-й: p2% от остатка; 3-й: day3.<br>
+                Остаток: left. Уравнение: x − (прочитанное) = left.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>Задача 4: Поезд и мост</h3>
+            <p class="task-text">
+                Пусть L — длина поезда, v — скорость.<br>
+                Мимо столба: L = v · tStolb.<br>
+                Мост: L + bridge = v · tBridge.<br>
+                Вычитаем → v, затем L.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>Задача 5: Вдогонку</h3>
+            <p class="task-text">
+                Первый едет wait + chase часов, второй — chase часов.<br>
+                v1 · (wait + chase) = (v1 + diff) · chase.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>Задача 6: По реке</h3>
+            <p class="task-text">
+                По течению: S = t1 · (v + flow).<br>
+                Против: S = t2 · (v − flow).<br>
+                Приравниваем → v.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>Задача 7: Точки пересечения с осями</h3>
+            <p class="task-text">
+                Для y = ax + b: Oy (0; b), Ox (−b/a; 0).<br>
+                Для y = −cx + d: Oy (0; d), Ox (d/c; 0).
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>Задача 8: Найти k и b по двум точкам</h3>
+            <p class="task-text">
+                k = (y₂ − y₁) / (x₂ − x₁), b = y₁ − k·x₁.
+            </p>
+        </div>
+
+        <div class="task-card">
+            <h3>Задача 9: Параллельность и пересечение</h3>
+            <p class="task-text">
+                Сравни k₁ и k₂:<br>
+                k₁ = k₂, b₁ ≠ b₂ → параллельны (не пересекаются).<br>
+                k₁ ≠ k₂ → пересекаются.
+            </p>
+        </div>
+    </div>
+
+    <script src="script_2.js"></script>
+</body>
+</html>

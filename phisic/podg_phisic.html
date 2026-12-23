@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Физика — задания</title>
+    <link rel="icon" type="image/jpeg" href="cat_phisic.jpg">
+    <link rel="stylesheet" href="style_phisic.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="nav-buttons">
+            <a href="phisic.html" class="nav-btn">Назад</a>
+            <a href="../podgotovka.html" class="nav-btn">Главная</a>
+        </div>
+    </div>
+
+    <button onclick="on_lamp_2()">вкл ☼</button>
+    <button onclick="off_lamp_2()">выкл ○</button>
+
+    <div id="block_1" class="block_1">
+        <h1>Задания:</h1>
+
+        <div class="task-tabs">
+            <button class="tab-btn active" type="button" data-task="zad_1">Задание 1</button>
+            <button class="tab-btn" type="button" data-task="zad_2">Задание 2</button>
+            <button class="tab-btn" type="button" data-task="zad_3">Задание 3</button>
+            <button class="tab-btn" type="button" data-task="zad_4">Задание 4</button>
+            <button class="tab-btn" type="button" data-task="zad_5">Задание 5</button>
+            <button class="tab-btn" type="button" data-task="zad_6">Задание 6</button>
+            <button class="tab-btn" type="button" data-task="zad_7">Задание 7</button>
+            <button class="tab-btn" type="button" data-task="zad_8">Задание 8</button>
+        </div>
+
+        <p class="task-title" id="task-title">Задание 1:</p>
+        <div id="task-text" class="task-text"></div>
+
+        <div class="controls">
+            <input id="answer-input" type="text" placeholder="Введите ответ" />
+            <button id="check-btn" type="button">Проверить</button>
+        </div>
+
+        <p id="feedback"></p>
+    </div>
+
+    <script src="script_4.js"></script>
+</body>
+</html>
