@@ -19,52 +19,72 @@ function round2(x) {
 }
 
 ////////////////////////////
-///// § 29. Плотность, масса, объём, сила тяжести /////
+///// § 29. По фото листа /////
 ////////////////////////////
 
+// Задача 1: мальчик прыгает с лодки
 function genZad1() {
-  const substances = [
-    { name: 'алюминий', rho: 2700 },
-    { name: 'железо', rho: 7800 },
-    { name: 'медь', rho: 8900 },
-    { name: 'стекло', rho: 2500 },
-    { name: 'лёд', rho: 900 },
-    { name: 'вода', rho: 1000 }
-  ];
-  const sub = substances[rnd(0, substances.length - 1)];
-  const V = rnd(100, 400, 50);
-  const m = (V * sub.rho) / 1000000;
-  const F = round2(m * 10);
+  const mB = rnd(30, 60, 5);            // масса мальчика, кг
+  const ratio = rnd(2, 8);              // во сколько раз скорость лодки меньше
+  const mL = mB * ratio;                // масса лодки
   return {
-    text: `Сплошной брусок объёмом ${V} см³ притягивается к Земле с силой ${F} Н. Определи плотность материала и назови вещество.`,
-    answers: [String(sub.rho), sub.name, `${sub.name} ${sub.rho}`, `${sub.rho} кг/м³`]
+    text: `Мальчик из покоящейся лодки прыгает на берег. Масса мальчика ${mB} кг. Определи массу лодки, если она стала двигаться со скоростью, в ${ratio} раз меньшей скорости мальчика.`,
+    answers: [String(mL), `${mL} кг`, `${mL}кг`]
   };
 }
 
+// Задача 2: бензобак
 function genZad2() {
-  const V = rnd(2, 9);
-  const rho = rnd(800, 1200, 100);
-  const m = (V * rho) / 1000;
-  const F = Math.round(m * 10);
+  const V = rnd(30, 80, 5);             // литры
+  const rho = 700 + rnd(0, 4) * 10;     // 700..740 кг/м³
+  const m = round2((V * rho) / 1000);   // кг
   return {
-    text: `Определи силу тяжести, действующую на ${V} л жидкости. Плотность жидкости ${rho} кг/м³.`,
-    answers: [String(F), `${F} Н`, `${F}Н`]
+    text: `Бензобак автомобиля вмещает ${V} л бензина. Определи массу бензина в бензобаке, если плотность бензина ${rho} кг/м³.`,
+    answers: [String(m), `${m} кг`, `${m}кг`]
   };
 }
 
+// Задача 3: полая медная деталь
 function genZad3() {
-  const m = rnd(2, 10);
-  const F = m * 10;
-  const rho = rnd(800, 2000, 100);
-  const V = Math.round((m / rho) * 1000000);
+  const V = rnd(30, 60);                // см³
+  const rho = 8900;                     // медь
+  const Vreal = rnd(10, V - 5);         // объём меди, см³
+  const m = round2((Vreal * rho) / 1000); // г (но в ответе просят объём полости)
+  const hollow = V - Vreal;
   return {
-    text: `Тело массой ${m} кг имеет объём ${V} см³. Найди плотность вещества и силу тяжести тела.`,
+    text: `Медная деталь имеет внутри полость. Чему равен объём полости, если объём детали ${V} см³, масса детали ${m} г, плотность меди 8900 кг/м³?`,
+    answers: [String(hollow), `${hollow} см³`, `${hollow}см³`]
+  };
+}
+
+// Задача 4: смесь кислоты и воды
+function genZad4() {
+  const V = rnd(2, 5);                  // литры смеси
+  const a = rnd(1, 3);                  // часть кислоты
+  const b = rnd(4, 7);                  // часть воды
+  const rhoC = 1800;                    // серная кислота
+  const rhoV = 1000;                    // вода
+  const rhoMix = round1((a * rhoC + b * rhoV) / (a + b));
+  return {
+    text: `Серную кислоту смешали с водой в отношении ${a} : ${b}, в результате объём смеси получился равным ${V} л. Считая, что объём смеси жидкостей равен сумме их объёмов, определи плотность смеси. Плотность серной кислоты 1800 кг/м³, воды — 1000 кг/м³.`,
+    answers: [String(rhoMix), `${rhoMix} кг/м³`, `${rhoMix}кг/м³`]
+  };
+}
+
+// Задача 5: график массы от объёма
+function genZad5() {
+  const V = rnd(1, 3);                  // 1..3 * 10^-3 м³
+  const m = rnd(6, 12);                 // кг
+  const rho = round1((m / (V * 1e-3)) / 100) * 100; // кг/м³, округление
+  const V2 = 1.5;                       // 1,5 * 10^-3 м³
+  const m2 = round1((rho * V2 * 1e-3));
+  return {
+    text: `На рисунке изображён график зависимости массы m тела от его объёма V. Чему равна плотность данного тела? Какую массу будет иметь тело объёмом 1,5 · 10⁻³ м³? Изменится ли при этом плотность тела?`,
     answers: [
-      `${rho}`,
-      `${F}`,
-      `${rho} ${F}`,
-      `${rho}, ${F}`,
-      `${F}, ${rho}`
+      `${rho} ${m2}`,
+      `${rho} кг/м³, ${m2} кг`,
+      `${rho}, ${m2}`,
+      `${rho} ${m2} кг`
     ]
   };
 }
@@ -73,7 +93,7 @@ function genZad3() {
 ///// § 41. Инерция, взаимодействие, сила упругости /////
 ////////////////////////////
 
-function genZad4() {
+function genZad1_41() {
   const V = rnd(300, 700, 100);
   const F = rnd(40, 60, 5);
   const rho = 19300;
@@ -91,7 +111,7 @@ function genZad4() {
   };
 }
 
-function genZad5() {
+function genZad2_41() {
   const dx = rnd(2, 5);
   const k = rnd(300, 500, 50);
   const F = (k * dx) / 100;
@@ -101,7 +121,7 @@ function genZad5() {
   };
 }
 
-function genZad6() {
+function genZad3_41() {
   const V = rnd(1, 5);
   const rho = rnd(800, 1200, 100);
   const gL = 1.6;
@@ -119,7 +139,7 @@ function genZad6() {
   };
 }
 
-function genZad7() {
+function genZad4_41() {
   const m = rnd(100, 300, 50);
   const F1 = rnd(200, 280, 20);
   const F2 = rnd(150, 230, 20);
@@ -135,7 +155,7 @@ function genZad7() {
   };
 }
 
-function genZad8() {
+function genZad5_41() {
   const Ftr = rnd(1, 3);
   const P = rnd(2, 4);
   const mu = round2(Ftr / P);
@@ -151,20 +171,24 @@ const generators = {
   zad_3: genZad3,
   zad_4: genZad4,
   zad_5: genZad5,
-  zad_6: genZad6,
-  zad_7: genZad7,
-  zad_8: genZad8
+  zad_6: genZad1_41,
+  zad_7: genZad2_41,
+  zad_8: genZad3_41,
+  zad_9: genZad4_41,
+  zad_10: genZad5_41
 };
 
 const titles = {
-  zad_1: '§ 29, Задача 1: Плотность бруска',
-  zad_2: '§ 29, Задача 2: Сила тяжести жидкости',
-  zad_3: '§ 29, Задача 3: Плотность и сила тяжести',
-  zad_4: '§ 41, Задача 1: Золотая статуэтка',
-  zad_5: '§ 41, Задача 2: Пружина и сила',
-  zad_6: '§ 41, Задача 3: Вес на Земле и Луне',
-  zad_7: '§ 41, Задача 4: Ящик и равнодействующая',
-  zad_8: '§ 41, Задача 5: Коэффициент трения'
+  zad_1: '§ 29, Задача 1: Мальчик и лодка',
+  zad_2: '§ 29, Задача 2: Бензобак',
+  zad_3: '§ 29, Задача 3: Полая деталь',
+  zad_4: '§ 29, Задача 4: Смесь кислоты и воды',
+  zad_5: '§ 29, Задача 5: График массы от объёма',
+  zad_6: '§ 41, Задача 1: Золотая статуэтка',
+  zad_7: '§ 41, Задача 2: Пружина и сила',
+  zad_8: '§ 41, Задача 3: Вес на Земле и Луне',
+  zad_9: '§ 41, Задача 4: Ящик и равнодействующая',
+  zad_10: '§ 41, Задача 5: Коэффициент трения'
 };
 
 ////////////////////////////
@@ -288,9 +312,24 @@ function checkAnswer() {
 ////// Печать //////////////
 ////////////////////////////
 
-function printTasks() {
-  const cards = document.querySelectorAll('#tasks-list .task-card');
+function printTasks(section = 'all') {
+  const allCards = document.querySelectorAll('#tasks-list .task-card');
+  if (!allCards.length) return;
+
+  const cards = [];
+  allCards.forEach((card) => {
+    const title = card.querySelector('h3')?.textContent || '';
+    if (section === 'all' || title.includes('§ ' + section)) {
+      cards.push(card);
+    }
+  });
+
   if (!cards.length) return;
+
+  const heading =
+    section === '29' ? 'Задания по физике — § 29' :
+    section === '41' ? 'Задания по физике — § 41' :
+    'Задания по физике (7 класс)';
 
   const win = window.open('', '_blank');
   if (!win) return;
@@ -300,7 +339,7 @@ function printTasks() {
     <html lang="ru">
     <head>
       <meta charset="UTF-8">
-      <title>Задания по физике</title>
+      <title>${heading}</title>
       <style>
         @page {
           size: A4;
@@ -325,7 +364,17 @@ function printTasks() {
           text-align: center;
         }
 
+        .page {
+          display: flex;
+          flex-direction: column;
+          height: 267mm;
+          position: relative;
+        }
+
         .task {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
           margin-bottom: 12px;
           page-break-inside: avoid;
         }
@@ -340,9 +389,8 @@ function printTasks() {
           margin-bottom: 6px;
         }
 
-        /* Больше места в клетку под каждую задачу */
         .answer-space {
-          height: 145px;
+          flex: 1;
           border: 1px solid #999;
           background-image:
             linear-gradient(to right, #d3d3d3 1px, transparent 1px),
@@ -352,23 +400,42 @@ function printTasks() {
           print-color-adjust: exact;
         }
 
+        .cat-corner {
+          position: absolute;
+          right: 6mm;
+          bottom: 4mm;
+          width: 30mm;
+          opacity: 0.25;
+          pointer-events: none;
+        }
+
         .page-break {
           page-break-before: always;
         }
       </style>
     </head>
     <body>
-      <h1>Задания по физике (7 класс)</h1>
   `;
 
+  // разбивка по страницам
+  const perPage = section === 'all' ? 3 : 3;
+  let pageIndex = 0;
+
   cards.forEach((card, i) => {
+    if (i > 0 && i % perPage === 0) {
+      html += `</div><div class="page-break"></div>`;
+      pageIndex++;
+    }
+
+    if (i % perPage === 0) {
+      html += `<div class="page">`;
+      if (i === 0) {
+        html += `<h1>${heading}</h1>`;
+      }
+    }
+
     const title = card.querySelector('h3')?.textContent || '';
     const text = card.querySelector('.task-text')?.textContent || '';
-
-    // По 4 задачи на страницу
-    if (i > 0 && i % 4 === 0) {
-      html += `<div class="page-break"></div>`;
-    }
 
     html += `
       <div class="task">
@@ -377,6 +444,15 @@ function printTasks() {
         <div class="answer-space"></div>
       </div>
     `;
+
+    // В конце страницы (последняя задача на листе) добавляем котика
+    const isLastOnPage =
+      (i + 1) % perPage === 0 || i === cards.length - 1;
+
+    if (isLastOnPage) {
+      html += `<img class="cat-corner" src="phisic/cat_phisic.jpg" alt="">`;
+      html += `</div>`;
+    }
   });
 
   html += `
