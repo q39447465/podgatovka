@@ -286,3 +286,60 @@ body {
   line-height: 1.4;
   color: #1a1a1a;
 }
+.global-check {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+#print-btn {
+  padding: 14px 32px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: rgb(79, 79, 79);
+  border: 1px solid rgb(79, 79, 79);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+#print-btn:hover {
+  background-color: rgb(59, 59, 59);
+  border-color: rgb(59, 59, 59);
+  box-shadow: 0 0 12px rgba(79, 79, 79, 0.5);
+}
+
+#print-btn:active {
+  transform: scale(0.98);
+}
+
+@media print {
+  .no-print,
+  .top-bar,
+  .controls,
+  .feedback {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    padding: 0 !important;
+  }
+
+  .block_1 {
+    box-shadow: none !important;
+    background: #fff !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .task-card {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-bottom: 18px !important;
+  }
+}
