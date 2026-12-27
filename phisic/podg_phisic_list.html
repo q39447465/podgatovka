@@ -3,26 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Физика — § 41</title>
-    <link rel="icon" href="cat_phisic.jpg" type="image/png">
+    <title>Физика — все задания</title>
+    <link rel="icon" type="image/jpeg" href="cat_phisic.jpg">
     <link rel="stylesheet" href="style_phisic.css">
 </head>
 <body>
-    <div class="top-bar">
+    <div class="top-bar no-print">
         <div class="nav-buttons">
             <a href="phisic.html" class="nav-btn">Назад</a>
-            <a href="podgotovka.html" class="nav-btn">Главная</a>
+            <a href="../podgotovka.html" class="nav-btn">Главная</a>
         </div>
     </div>
 
-    <button onclick="on_lamp_2()">вкл ☼</button>
-    <button onclick="off_lamp_2()">выкл ○</button>
+    <button class="no-print" onclick="on_lamp_2()">вкл</button>
+    <button class="no-print" onclick="off_lamp_2()">выкл</button>
 
     <div id="block_1" class="block_1">
-        <h1>Решение задач (§ 41)</h1>
-        <div id="physics-tasks-list" class="tasks-list"></div>
-        <div class="global-check">
+        <h1>Все задания по физике</h1>
+        <div id="tasks-list" class="tasks-list"></div>
+        <div class="global-check no-print">
             <button id="check-all-btn" type="button">Проверить все</button>
+            <button id="print-btn" type="button" onclick="printTasks()">Скачать / Распечатать</button>
         </div>
     </div>
 
