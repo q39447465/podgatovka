@@ -334,7 +334,44 @@ function printTasks(section = 'all') {
   const win = window.open('', '_blank');
   if (!win) return;
 
-  let html = `
+  // Собираем задачи в массив строк
+  const tasksHtml = cards.map((card) => {
+    const title = card.querySelector('h3')?.textContent || '';
+    const text = card.querySelector('.task-text')?.textContent || '';
+    return `
+      <div class="task">
+        <div class="task-title">${title}</div>
+        <div class="task-text">${text}</div>
+        <div class="answer-space"></div>
+      </div>
+    `;
+  });
+
+  // Разбиваем на страницы A5 (по 1 задаче на A5-страницу)
+  const pages = tasksHtml.map((task, i) => `
+    <div class="page">
+      ${i === 0 ? `<div class="page-header">${heading}</div>` : ''}
+      ${task}
+      <img class="cat-corner" src="cat_phisic.jpg" alt="">
+    </div>
+  `);
+
+  // Собираем развороты A4: слева нечётная (1, 3, 5...), справа чётная (2, 4, 6...)
+  // При складывании листа А4 пополам слева получается первая половина,
+  // справа — вторая; последовательность страниц: 1-2, 3-4, 5-6 и т. д.
+  let sheets = '';
+  for (let i = 0; i < pages.length; i += 2) {
+    const left = pages[i] || '';
+    const right = pages[i + 1] || '';
+    sheets += `
+      <div class="sheet">
+        <div class="side left">${left}</div>
+        <div class="side right">${right}</div>
+      </div>
+    `;
+  }
+
+  const html = `
     <!DOCTYPE html>
     <html lang="ru">
     <head>
@@ -342,9 +379,11 @@ function printTasks(section = 'all') {
       <title>${heading}</title>
       <style>
         @page {
-          size: A4;
-          margin: 12mm 14mm;
+          size: A4 landscape;
+          margin: 0;
         }
+
+        * { box-sizing: border-box; }
 
         html, body {
           margin: 0;
@@ -354,39 +393,59 @@ function printTasks(section = 'all') {
         body {
           font-family: Arial, sans-serif;
           color: #000;
-          font-size: 13px;
-          line-height: 1.35;
+          font-size: 11px;
+          line-height: 1.3;
         }
 
-        h1 {
-          font-size: 18px;
-          margin: 0 0 10px;
-          text-align: center;
+        /* Лист A4 альбомный = две страницы A5 рядом */
+        .sheet {
+          display: flex;
+          width: 297mm;
+          height: 210mm;
+          page-break-after: always;
+        }
+
+        .side {
+          width: 50%;
+          height: 100%;
+          padding: 8mm;
+          border-right: 1px dashed #aaa;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .side.right {
+          border-right: none;
         }
 
         .page {
           display: flex;
           flex-direction: column;
-          height: 267mm;
+          height: 100%;
           position: relative;
+        }
+
+        .page-header {
+          font-size: 14px;
+          font-weight: bold;
+          text-align: center;
+          margin-bottom: 6px;
         }
 
         .task {
           display: flex;
           flex-direction: column;
           flex: 1;
-          margin-bottom: 12px;
-          page-break-inside: avoid;
         }
 
         .task-title {
           font-weight: bold;
-          font-size: 14px;
-          margin-bottom: 4px;
+          font-size: 12px;
+          margin-bottom: 3px;
         }
 
         .task-text {
-          margin-bottom: 6px;
+          margin-bottom: 5px;
         }
 
         .answer-space {
@@ -402,60 +461,16 @@ function printTasks(section = 'all') {
 
         .cat-corner {
           position: absolute;
-          right: 6mm;
-          bottom: 4mm;
-          width: 30mm;
-          opacity: 0.25;
+          right: 3mm;
+          bottom: 2mm;
+          width: 22mm;
+          opacity: 0.2;
           pointer-events: none;
-        }
-
-        .page-break {
-          page-break-before: always;
         }
       </style>
     </head>
     <body>
-  `;
-
-  // разбивка по страницам
-  const perPage = section === 'all' ? 3 : 3;
-  let pageIndex = 0;
-
-  cards.forEach((card, i) => {
-    if (i > 0 && i % perPage === 0) {
-      html += `</div><div class="page-break"></div>`;
-      pageIndex++;
-    }
-
-    if (i % perPage === 0) {
-      html += `<div class="page">`;
-      if (i === 0) {
-        html += `<h1>${heading}</h1>`;
-      }
-    }
-
-    const title = card.querySelector('h3')?.textContent || '';
-    const text = card.querySelector('.task-text')?.textContent || '';
-
-    html += `
-      <div class="task">
-        <div class="task-title">${title}</div>
-        <div class="task-text">${text}</div>
-        <div class="answer-space"></div>
-      </div>
-    `;
-
-    // В конце страницы (последняя задача на листе) добавляем котика
-    const isLastOnPage =
-      (i + 1) % perPage === 0 || i === cards.length - 1;
-
-    if (isLastOnPage) {
-      html += `<img class="cat-corner" src="phisic/cat_phisic.jpg" alt="">`;
-      html += `</div>`;
-    }
-  });
-
-  html += `
+      ${sheets}
     </body>
     </html>
   `;
