@@ -19,7 +19,7 @@ function round2(x) {
 }
 
 ////////////////////////////
-///// § 29. Задачи по фото /////
+///// § 29. Задачи /////
 ////////////////////////////
 
 function genZad1() {
@@ -63,7 +63,13 @@ function genZad4() {
   const rhoMix = round1((a * rhoC + b * rhoV) / (a + b));
   return {
     text: `Серную кислоту смешали с водой в отношении ${a} : ${b}, в результате объём смеси получился равным ${V} л. Считая, что объём смеси жидкостей равен сумме их объёмов, определи плотность смеси. Плотность серной кислоты 1800 кг/м³, воды — 1000 кг/м³.`,
-    answers: [String(rhoMix), `${rhoMix} кг/м³`, `${rhoMix}кг/м³`]
+    answers: [
+      String(rhoMix),
+      `${rhoMix} кг/м³`,
+      `${rhoMix}кг/м³`,
+      String(Math.round(rhoMix)),
+      String(rhoMix).replace('.', ',')
+    ]
   };
 }
 
@@ -354,11 +360,16 @@ function printTasks(section = 'all') {
     `);
   }
 
+  // Если страниц нечётное число — добавляем пустую для разворота
+  if (pages.length % 2 !== 0) {
+    pages.push('<div class="page"></div>');
+  }
+
   // Развороты A4: левая и правая половины
   let sheets = '';
   for (let i = 0; i < pages.length; i += 2) {
-    const left = pages[i] || '<div class="page"></div>';
-    const right = pages[i + 1] || '<div class="page"></div>';
+    const left = pages[i];
+    const right = pages[i + 1];
     sheets += `
       <div class="sheet">
         <div class="side left">${left}</div>
