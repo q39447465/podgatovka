@@ -476,8 +476,9 @@ function printTasks(section = 'all') {
           position: absolute;
           right: 3mm;
           bottom: 2mm;
-          width: 20mm;
-          opacity: 0.18;
+          width: 24mm;
+          opacity: 1;
+          mix-blend-mode: multiply;
           pointer-events: none;
         }
       </style>
