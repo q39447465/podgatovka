@@ -19,37 +19,34 @@ function round2(x) {
 }
 
 ////////////////////////////
-///// § 29. По фото листа /////
+///// § 29. Задачи по фото /////
 ////////////////////////////
 
-// Задача 1: мальчик прыгает с лодки
 function genZad1() {
-  const mB = rnd(30, 60, 5);            // масса мальчика, кг
-  const ratio = rnd(2, 8);              // во сколько раз скорость лодки меньше
-  const mL = mB * ratio;                // масса лодки
+  const mB = rnd(30, 60, 5);
+  const ratio = rnd(2, 8);
+  const mL = mB * ratio;
   return {
     text: `Мальчик из покоящейся лодки прыгает на берег. Масса мальчика ${mB} кг. Определи массу лодки, если она стала двигаться со скоростью, в ${ratio} раз меньшей скорости мальчика.`,
     answers: [String(mL), `${mL} кг`, `${mL}кг`]
   };
 }
 
-// Задача 2: бензобак
 function genZad2() {
-  const V = rnd(30, 80, 5);             // литры
-  const rho = 700 + rnd(0, 4) * 10;     // 700..740 кг/м³
-  const m = round2((V * rho) / 1000);   // кг
+  const V = rnd(30, 80, 5);
+  const rho = 700 + rnd(0, 4) * 10;
+  const m = round2((V * rho) / 1000);
   return {
     text: `Бензобак автомобиля вмещает ${V} л бензина. Определи массу бензина в бензобаке, если плотность бензина ${rho} кг/м³.`,
     answers: [String(m), `${m} кг`, `${m}кг`]
   };
 }
 
-// Задача 3: полая медная деталь
 function genZad3() {
-  const V = rnd(30, 60);                // см³
-  const rho = 8900;                     // медь
-  const Vreal = rnd(10, V - 5);         // объём меди, см³
-  const m = round2((Vreal * rho) / 1000); // г (но в ответе просят объём полости)
+  const V = rnd(30, 60);
+  const rho = 8900;
+  const Vreal = rnd(10, V - 5);
+  const m = round2((Vreal * rho) / 1000);
   const hollow = V - Vreal;
   return {
     text: `Медная деталь имеет внутри полость. Чему равен объём полости, если объём детали ${V} см³, масса детали ${m} г, плотность меди 8900 кг/м³?`,
@@ -57,13 +54,12 @@ function genZad3() {
   };
 }
 
-// Задача 4: смесь кислоты и воды
 function genZad4() {
-  const V = rnd(2, 5);                  // литры смеси
-  const a = rnd(1, 3);                  // часть кислоты
-  const b = rnd(4, 7);                  // часть воды
-  const rhoC = 1800;                    // серная кислота
-  const rhoV = 1000;                    // вода
+  const V = rnd(2, 5);
+  const a = rnd(1, 3);
+  const b = rnd(4, 7);
+  const rhoC = 1800;
+  const rhoV = 1000;
   const rhoMix = round1((a * rhoC + b * rhoV) / (a + b));
   return {
     text: `Серную кислоту смешали с водой в отношении ${a} : ${b}, в результате объём смеси получился равным ${V} л. Считая, что объём смеси жидкостей равен сумме их объёмов, определи плотность смеси. Плотность серной кислоты 1800 кг/м³, воды — 1000 кг/м³.`,
@@ -71,13 +67,12 @@ function genZad4() {
   };
 }
 
-// Задача 5: график массы от объёма
 function genZad5() {
-  const V = rnd(1, 3);                  // 1..3 * 10^-3 м³
-  const m = rnd(6, 12);                 // кг
-  const rho = round1((m / (V * 1e-3)) / 100) * 100; // кг/м³, округление
-  const V2 = 1.5;                       // 1,5 * 10^-3 м³
-  const m2 = round1((rho * V2 * 1e-3));
+  const V = rnd(1, 3);
+  const m = rnd(6, 12);
+  const rho = Math.round((m / (V * 1e-3)) / 100) * 100;
+  const V2 = 1.5;
+  const m2 = round1(rho * V2 * 1e-3);
   return {
     text: `На рисунке изображён график зависимости массы m тела от его объёма V. Чему равна плотность данного тела? Какую массу будет иметь тело объёмом 1,5 · 10⁻³ м³? Изменится ли при этом плотность тела?`,
     answers: [
@@ -90,7 +85,7 @@ function genZad5() {
 }
 
 ////////////////////////////
-///// § 41. Инерция, взаимодействие, сила упругости /////
+///// § 41. Задачи /////
 ////////////////////////////
 
 function genZad1_41() {
@@ -309,7 +304,7 @@ function checkAnswer() {
 }
 
 ////////////////////////////
-////// Печать //////////////
+////// Печать (книжка) /////
 ////////////////////////////
 
 function printTasks(section = 'all') {
@@ -334,7 +329,6 @@ function printTasks(section = 'all') {
   const win = window.open('', '_blank');
   if (!win) return;
 
-  // Собираем HTML каждой задачи
   const tasksHtml = cards.map((card) => {
     const title = card.querySelector('h3')?.textContent || '';
     const text = card.querySelector('.task-text')?.textContent || '';
@@ -347,7 +341,7 @@ function printTasks(section = 'all') {
     `;
   });
 
-  // Разбиваем по 2 задачи на страницу A5
+  // По 2 задачи на страницу A5
   const pages = [];
   for (let i = 0; i < tasksHtml.length; i += 2) {
     const part = tasksHtml.slice(i, i + 2).join('');
@@ -360,7 +354,7 @@ function printTasks(section = 'all') {
     `);
   }
 
-  // Собираем развороты A4: слева страница 1, справа страница 2 и т. д.
+  // Развороты A4: левая и правая половины
   let sheets = '';
   for (let i = 0; i < pages.length; i += 2) {
     const left = pages[i] || '<div class="page"></div>';
