@@ -334,7 +334,7 @@ function printTasks(section = 'all') {
   const win = window.open('', '_blank');
   if (!win) return;
 
-  // Собираем задачи в массив строк
+  // Собираем HTML каждой задачи
   const tasksHtml = cards.map((card) => {
     const title = card.querySelector('h3')?.textContent || '';
     const text = card.querySelector('.task-text')?.textContent || '';
@@ -347,22 +347,24 @@ function printTasks(section = 'all') {
     `;
   });
 
-  // Разбиваем на страницы A5 (по 1 задаче на A5-страницу)
-  const pages = tasksHtml.map((task, i) => `
-    <div class="page">
-      ${i === 0 ? `<div class="page-header">${heading}</div>` : ''}
-      ${task}
-      <img class="cat-corner" src="cat_phisic.jpg" alt="">
-    </div>
-  `);
+  // Разбиваем по 2 задачи на страницу A5
+  const pages = [];
+  for (let i = 0; i < tasksHtml.length; i += 2) {
+    const part = tasksHtml.slice(i, i + 2).join('');
+    pages.push(`
+      <div class="page">
+        ${i === 0 ? `<div class="page-header">${heading}</div>` : ''}
+        ${part}
+        <img class="cat-corner" src="cat_phisic.jpg" alt="">
+      </div>
+    `);
+  }
 
-  // Собираем развороты A4: слева нечётная (1, 3, 5...), справа чётная (2, 4, 6...)
-  // При складывании листа А4 пополам слева получается первая половина,
-  // справа — вторая; последовательность страниц: 1-2, 3-4, 5-6 и т. д.
+  // Собираем развороты A4: слева страница 1, справа страница 2 и т. д.
   let sheets = '';
   for (let i = 0; i < pages.length; i += 2) {
-    const left = pages[i] || '';
-    const right = pages[i + 1] || '';
+    const left = pages[i] || '<div class="page"></div>';
+    const right = pages[i + 1] || '<div class="page"></div>';
     sheets += `
       <div class="sheet">
         <div class="side left">${left}</div>
@@ -397,7 +399,6 @@ function printTasks(section = 'all') {
           line-height: 1.3;
         }
 
-        /* Лист A4 альбомный = две страницы A5 рядом */
         .sheet {
           display: flex;
           width: 297mm;
@@ -412,6 +413,7 @@ function printTasks(section = 'all') {
           border-right: 1px dashed #aaa;
           position: relative;
           overflow: hidden;
+          display: flex;
         }
 
         .side.right {
@@ -422,6 +424,7 @@ function printTasks(section = 'all') {
           display: flex;
           flex-direction: column;
           height: 100%;
+          width: 100%;
           position: relative;
         }
 
@@ -436,16 +439,21 @@ function printTasks(section = 'all') {
           display: flex;
           flex-direction: column;
           flex: 1;
+          margin-bottom: 6px;
+        }
+
+        .task:last-of-type {
+          margin-bottom: 0;
         }
 
         .task-title {
           font-weight: bold;
           font-size: 12px;
-          margin-bottom: 3px;
+          margin-bottom: 2px;
         }
 
         .task-text {
-          margin-bottom: 5px;
+          margin-bottom: 4px;
         }
 
         .answer-space {
@@ -463,8 +471,8 @@ function printTasks(section = 'all') {
           position: absolute;
           right: 3mm;
           bottom: 2mm;
-          width: 22mm;
-          opacity: 0.2;
+          width: 20mm;
+          opacity: 0.18;
           pointer-events: none;
         }
       </style>
